@@ -1,0 +1,59 @@
+paths:
+  raw: data/raw
+  processed: data/processed
+  sessions: data/sessions
+  splits: data/splits.json
+  gt: data/gt.json
+  masks: masks.json
+  results: results
+
+classes:
+  copper: [missing_hole, mouse_bite, open_circuit, short, spur, spurious_copper]
+  own: [missing_component, trace_damage, mask_damage, solder_bridge]
+
+boards:
+  AB142:       {dnb_good: "14221021", dnb_defect: "14221021", size_mm: [85, 62]}
+  AIM812:      {dnb_good: null, dnb_defect: null, size_mm: [100, 90]}
+  HB623:       {dnb_good: null, dnb_defect: null, size_mm: null}
+  IO9431:      {dnb_good: null, dnb_defect: null, size_mm: null}
+  PMT123:      {dnb_good: "12310824", dnb_defect: "12310824", size_mm: [105, 80]}
+  PMT210_211:  {dnb_good: "2100101113", dnb_defect: "2100101113", size_mm: [70, 55]}
+  USB_MODULE:  {dnb_good: null, dnb_defect: null, size_mm: [110, 45]}
+
+qc:
+  work_size: 1600
+  min_sharpness: 60
+  min_coverage: 0.25
+  max_clipped: 0.05
+  zone_coverage: 0.85
+  zone_bg_frac: 0.20
+
+align:
+  sift_features: 6000
+  ratio: 0.80
+  ransac_thresh: 5.0
+  min_inliers: 25
+  try_rotations: true
+  ecc_fallback: true
+  ecc_min_cc: 0.60
+  bbox_last_resort: true
+
+candidates:
+  flat_sigma: 101
+  tol_kernel: 7
+  diff_thresh: 18
+  thr_cap: 50
+  border_margin: 0.02
+  morph_kernel: 3
+  close_kernel: 15
+  min_area_px: 80
+  min_area_frac: 0.0003
+  mask_highlights: true
+  max_area_frac: 0.30
+  min_fill: 0.30
+  max_candidates: 40
+
+split:
+  seed: 42
+  good_train_frac: 0.8
+  deeppcb_ratios: [0.7, 0.15, 0.15]

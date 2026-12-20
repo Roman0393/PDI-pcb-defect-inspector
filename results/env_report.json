@@ -1,0 +1,15 @@
+{
+  "python": "3.11.9",
+  "fails": [],
+  "warns": [],
+  "gpu": {
+    "torch": "2.7.1+cu128",
+    "cuda": true,
+    "device": "NVIDIA GeForce RTX 5070",
+    "capability": [
+      12,
+      0
+    ],
+    "tensor_op_ok": true
+  }
+}

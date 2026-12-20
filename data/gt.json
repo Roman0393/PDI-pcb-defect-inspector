@@ -1,0 +1,20 @@
+{
+  "AB142": {
+    "defects": [
+      {"id": "AB142-1", "designator": "XP1", "class": "missing_component", "view": "overview", "bbox_norm": null},
+      {"id": "AB142-2", "designator": "GB1", "class": "missing_component", "note": "отсутствует припой", "view": "overview", "bbox_norm": null},
+      {"id": "AB142-3", "designator": "участок у DA53/C58", "class": "trace_damage", "note": "царапина до меди", "view": "zone", "bbox_norm": null}
+    ]
+  },
+  "PMT123": {
+    "defects": [
+      {"id": "PMT123-1", "designator": "XS3", "class": "missing_component", "view": "overview", "bbox_norm": null},
+      {"id": "PMT123-2", "designator": "XS4", "class": "missing_component", "view": "overview", "bbox_norm": null},
+      {"id": "PMT123-3", "designator": "XS2", "class": "missing_component", "view": "overview", "bbox_norm": null},
+      {"id": "PMT123-4", "designator": "XS6", "class": "missing_component", "view": "overview", "bbox_norm": null},
+      {"id": "PMT123-5", "designator": "XS9", "class": "missing_component", "view": "overview", "bbox_norm": null},
+      {"id": "PMT123-6", "designator": "чёрный разъём справа", "class": "missing_component", "view": "overview", "bbox_norm": null},
+      {"id": "PMT123-7", "designator": "R427,R425,R428,C376,R429,C130", "class": "missing_component", "view": "zone", "bbox_norm": null}
+    ]
+  }
+}

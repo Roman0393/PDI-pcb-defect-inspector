@@ -1,0 +1,16 @@
+numpy>=1.26,<3
+opencv-python>=4.10,<5
+pillow>=10.4
+pillow-heif>=0.18
+pyyaml>=6.0
+requests>=2.32
+tqdm>=4.66
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.9
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4
+pandas>=2.2,<3
+ultralytics>=8.3,<9
+anomalib>=2.0,<3
+httpx>=0.27

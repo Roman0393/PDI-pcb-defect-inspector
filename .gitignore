@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.vscode/
+data/raw/
+data/processed/
+data/sessions/
+runs/
+*.zip
+*.heic
+*.HEIC
+results/*_preview.jpg
+.DS_Store
+Thumbs.db
