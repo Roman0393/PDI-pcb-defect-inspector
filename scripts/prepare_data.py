@@ -1,7 +1,3 @@
-"""Подготовка данных.
-   python scripts/prepare_data.py sessions [--boards AB142,PMT123]
-   python scripts/prepare_data.py deeppcb [--src PATH] [--inspect-only]
-"""
 from __future__ import annotations
 import argparse, csv, json, random, re, shutil, traceback, zipfile
 from collections import Counter, defaultdict
@@ -437,9 +433,21 @@ def cmd_copper(src, inspect_only):
         return
     if not records:
         raise SystemExit("Пары не распознаны — пришли вывод выше, добавлю парсер.")
+    records.sort(key=lambda r: r[0])
+    if CFG["split"].get("dedup_by_base", True):
+        seen, uniq = set(), []
+        for rec in records:
+            base = re.split(r"_jpg", rec[0])[0]
+            if base in seen:
+                continue
+            seen.add(base); uniq.append(rec)
+        print(f"Дедупликация: {len(records)} -> {len(uniq)} кадров (по базовому имени)")
+        records = uniq
 
+    # основная группировка: базовое имя = уникальное изображение
     for stem, *_ in records:
-        groups_of[stem] = re.split(r"[_\-.]", stem)[0]
+        groups_of[stem] = re.split(r"_jpg", stem)[0]
+    tmpl_of = {stem: re.split(r"[_\-.]", stem)[0] for stem, *_ in records}
     groups = sorted(set(groups_of.values()))
     random.Random(CFG["split"]["seed"]).shuffle(groups)
     r = CFG["split"]["deeppcb_ratios"]; n = len(groups)
@@ -448,6 +456,14 @@ def cmd_copper(src, inspect_only):
              "test": groups[int((r[0] + r[1]) * n):]}
     assert not (set(parts["train"]) & set(parts["test"])) and not (set(parts["val"]) & set(parts["test"]))
     where = {g: k for k, gs in parts.items() for g in gs}
+
+    # дополнительная строгая разбивка по шаблонам плат (для эксперимента об обобщении)
+    tg = sorted(set(tmpl_of.values()))
+    random.Random(CFG["split"]["seed"] + 1).shuffle(tg)
+    m = len(tg)
+    tparts = {"train": tg[:int(r[0] * m)],
+              "val": tg[int(r[0] * m):int((r[0] + r[1]) * m)],
+              "test": tg[int((r[0] + r[1]) * m):]}
 
     hist = defaultdict(Counter)
     for stem, ip, _, lines in records:
@@ -465,12 +481,14 @@ def cmd_copper(src, inspect_only):
         + "".join(f"  {i}: {nm}\n" for i, nm in enumerate(names)), encoding="utf-8")
     old = json.loads(P["splits"].read_text(encoding="utf-8")) if P["splits"].exists() else {}
     old["copper"] = parts
+    old["copper_by_template"] = tparts
     P["splits"].write_text(json.dumps(old, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Датасет меди: изображений {len(records)}, групп {n} -> "
+    print(f"Датасет меди: изображений {len(records)}, уникальных кадров {n} -> "
           + ", ".join(f"{k} {len(v)}" for k, v in parts.items()))
+    print(f"Шаблонов плат {m} -> строгий сплит: " + ", ".join(f"{k} {len(v)}" for k, v in tparts.items()))
     for sp in parts:
         print(sp, dict(hist[sp]))
-    print("Сплит по группам плат, пересечений нет: OK")
+    print("Сплит по изображениям, производные не пересекаются: OK")
 
 
 if __name__ == "__main__":

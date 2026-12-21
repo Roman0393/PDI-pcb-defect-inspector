@@ -14,3 +14,12 @@ runs/
 results/*_preview.jpg
 .DS_Store
 Thumbs.db
+results/dataset_check/
+results/inspect_*/
+results/gt_verify/
+results/gt_verify_aligned/
+results/boxes_zoom/
+research/
+*.pt
+*.onnx
+*.engine

@@ -1,4 +1,3 @@
-"""Проверка окружения. Запуск: python scripts/check_env.py"""
 from __future__ import annotations
 import importlib, json, platform, sys
 from pathlib import Path

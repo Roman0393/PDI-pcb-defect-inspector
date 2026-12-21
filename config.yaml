@@ -12,13 +12,13 @@ classes:
   own: [missing_component, trace_damage, mask_damage, solder_bridge]
 
 boards:
-  AB142:       {dnb_good: "14221021", dnb_defect: "14221021", size_mm: [85, 62]}
-  AIM812:      {dnb_good: null, dnb_defect: null, size_mm: [100, 90]}
-  HB623:       {dnb_good: null, dnb_defect: null, size_mm: null}
-  IO9431:      {dnb_good: null, dnb_defect: null, size_mm: null}
-  PMT123:      {dnb_good: "12310824", dnb_defect: "12310824", size_mm: [105, 80]}
+  AB142:       {dnb_good: "14221021",   dnb_defect: "14221021",   size_mm: [85, 62]}
+  AIM812:      {dnb_good: null,         dnb_defect: null,         size_mm: [100, 90]}
+  H0623:       {dnb_good: null,         dnb_defect: null,         size_mm: null}
+  IOM431:      {dnb_good: "43111118",   dnb_defect: "43111118",   size_mm: null}
+  PMT123:      {dnb_good: "12310824",   dnb_defect: "12310824",   size_mm: [105, 80]}
   PMT210_211:  {dnb_good: "2100101113", dnb_defect: "2100101113", size_mm: [70, 55]}
-  USB_MODULE:  {dnb_good: null, dnb_defect: null, size_mm: [110, 45]}
+  USB_MODULE:  {dnb_good: null,         dnb_defect: null,         size_mm: [110, 45]}
 
 qc:
   work_size: 1600
@@ -36,6 +36,8 @@ align:
   try_rotations: true
   ecc_fallback: true
   ecc_min_cc: 0.60
+  ecc_size: 800
+  ecc_iters: 120
   bbox_last_resort: true
 
 candidates:
@@ -57,3 +59,12 @@ split:
   seed: 42
   good_train_frac: 0.8
   deeppcb_ratios: [0.7, 0.15, 0.15]
+  dedup_by_base: true
+
+train:
+  yolo:   {weights: yolo11m.pt,  imgsz: 640, epochs: 60, batch: 16, cache: false, workers: 4, patience: 20}
+  rtdetr: {weights: rtdetr-l.pt, imgsz: 640, epochs: 30, batch: 8,  cache: false, workers: 2, patience: 12}
+  frcnn:  {imgsz: 640, epochs: 20, batch: 4}
+  aug:    {mosaic: 0.0, mixup: 0.0, scale: 0.0, degrees: 0.0, translate: 0.0, shear: 0.0,
+           perspective: 0.0, fliplr: 0.0, flipud: 0.0, hsv_h: 0.0, hsv_s: 0.0, hsv_v: 0.0,
+           close_mosaic: 0}

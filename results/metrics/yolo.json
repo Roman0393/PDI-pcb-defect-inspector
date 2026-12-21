@@ -1,0 +1,21 @@
+{
+  "model": "yolo",
+  "weights": "runs/yolo/weights/best.pt",
+  "imgsz": 640,
+  "epochs": 60,
+  "device": "cuda",
+  "mAP50": 0.5504763990282607,
+  "mAP50_95": 0.34207098425087396,
+  "precision": 0.7893800273437718,
+  "recall": 0.5482644072174346,
+  "per_class_AP": {
+    "missing_hole": 0.784801156227167,
+    "mouse_bite": 0.28960337484479837,
+    "open_circuit": 0.25076495098902607,
+    "short": 0.2687561835573208,
+    "spur": 0.2502647612000376,
+    "spurious_copper": 0.2082354786868939
+  },
+  "inference_ms": 6.0584073394447255,
+  "train_seconds": 2319.4
+}
