@@ -1,0 +1,21 @@
+{
+  "model": "rtdetr",
+  "weights": "runs/rtdetr/weights/best.pt",
+  "imgsz": 640,
+  "epochs": 30,
+  "device": "cuda",
+  "mAP50": 0.6891030493776671,
+  "mAP50_95": 0.44183355903886096,
+  "precision": 0.8590344526020658,
+  "recall": 0.5442639422284293,
+  "per_class_AP": {
+    "missing_hole": 0.8231072185253436,
+    "mouse_bite": 0.36247048520798447,
+    "open_circuit": 0.3522509338461254,
+    "short": 0.403614987131669,
+    "spur": 0.33776431353015635,
+    "spurious_copper": 0.37179341599188676
+  },
+  "inference_ms": 10.913499540205054,
+  "train_seconds": 2035.0
+}
