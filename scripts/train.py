@@ -82,19 +82,20 @@ class CopperDS(torch.utils.data.Dataset):
                    "iscrowd": torch.zeros(len(labels), dtype=torch.int64)}
 
 
+def collate(batch):
+    return tuple(zip(*batch))
 def train_frcnn():
     from torchvision.models.detection import fasterrcnn_resnet50_fpn, FasterRCNN_ResNet50_FPN_Weights
     from torchvision.models.detection.faster_rcnn import FastRCNNPredictor
     from torchmetrics.detection import MeanAveragePrecision
     pf = CFG["train"]["frcnn"]
     imgsz, epochs, batch = pf["imgsz"], pf["epochs"], pf["batch"]
-    coll = lambda b: tuple(zip(*b))
     dl = torch.utils.data.DataLoader(CopperDS("train", imgsz), batch_size=batch, shuffle=True,
-                                     num_workers=2, collate_fn=coll)
+                                     num_workers=2, collate_fn=collate)
     dv = torch.utils.data.DataLoader(CopperDS("val", imgsz), batch_size=1, shuffle=False,
-                                     num_workers=0, collate_fn=coll)
+                                     num_workers=0, collate_fn=collate)
     dt = torch.utils.data.DataLoader(CopperDS("test", imgsz), batch_size=1, shuffle=False,
-                                     num_workers=0, collate_fn=coll)
+                                     num_workers=0, collate_fn=collate)
     model = fasterrcnn_resnet50_fpn(weights=FasterRCNN_ResNet50_FPN_Weights.DEFAULT)
     inf = model.roi_heads.box_predictor.cls_score.in_features
     model.roi_heads.box_predictor = FastRCNNPredictor(inf, len(NAMES) + 1)
@@ -108,7 +109,8 @@ def train_frcnn():
 
     def evaluate(loader):
         model.eval()
-        m = MeanAveragePrecision(box_format="xyxy", iou_type="bbox")
+        m = MeanAveragePrecision(box_format="xyxy", iou_type="bbox",
+                                 backend="faster_coco_eval", class_metrics=True)
         with torch.no_grad():
             for imgs, tgts in loader:
                 out = model([i.to(DEV) for i in imgs])
@@ -138,10 +140,12 @@ def train_frcnn():
 
     model.load_state_dict(torch.load(wdir / "best.pt", map_location=DEV))
     mp, m50, r = evaluate(dt)
+    pc = torch.atleast_1d(r["map_per_class"]).tolist()
+    per_class = dict(zip(NAMES, map(float, pc))) if len(pc) == len(NAMES) else {}
     save_metrics("frcnn", {"model": "frcnn", "weights": (wdir / "best.pt").relative_to(ROOT).as_posix(),
                            "imgsz": imgsz, "epochs": epochs, "device": DEV,
                            "mAP50": m50, "mAP50_95": mp,
-                           "per_class_AP": dict(zip(NAMES, map(float, r["map_per_class"]))),
+                           "per_class_AP": per_class,
                            "train_seconds": round(time.time() - t0, 1)})
 
 

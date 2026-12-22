@@ -1,0 +1,19 @@
+{
+  "model": "frcnn",
+  "weights": "runs/frcnn/weights/best.pt",
+  "imgsz": 640,
+  "epochs": 20,
+  "device": "cuda",
+  "mAP50": 0.6984656453132629,
+  "mAP50_95": 0.4036731421947479,
+  "recall_mar100": 0.6370940804481506,
+  "per_class_AP": {
+    "missing_hole": 0.7692559957504272,
+    "mouse_bite": 0.3635794222354889,
+    "open_circuit": 0.2909039556980133,
+    "short": 0.3954448699951172,
+    "spur": 0.32281896471977234,
+    "spurious_copper": 0.28003570437431335
+  },
+  "inference_ms": 40.48
+}
